@@ -28,5 +28,5 @@ public class MembresiaBasica extends Membresia{
         }
         return getCuotaBase();
     }
-    
+
 }
