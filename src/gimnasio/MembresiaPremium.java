@@ -4,10 +4,6 @@
  */
 package gimnasio;
 
-/**
- *
- * @author garci
- */
 public class MembresiaPremium extends Membresia{
     //Atributos de la clase hija
     private double costoEntrenador;

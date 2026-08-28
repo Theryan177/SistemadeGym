@@ -8,24 +8,29 @@ public class GestorGym {
     // Cantidad de socios registrados actualmente
     private int cantidadSocios;
 
-    // Constructor
-    public GestorGym() {socios = new Membresia[100];cantidadSocios = 0;}
+    // Constructor por defecto
+    public GestorGym() {
+        socios = new Membresia[100];
+        cantidadSocios = 0;
+    }
 
     // Registrar un socio
     public void registrar(Membresia socio) {
 
-        if (cantidadSocios < socios.length) {
-
-            socios[cantidadSocios] = socio;
-            cantidadSocios++;
-
-            System.out.println("Socio registrado correctamente.");
-            socio.mostrarResumen();
-
-        } else {
-
-            System.out.println("No hay espacio para registrar más socios.");
+        if (socio == null) {
+        System.out.println("Error: el socio no puede ser null.");
+        return;
         }
+        if (cantidadSocios >= socios.length) {
+        System.out.println("No hay espacio para registrar más socios.");
+        return;
+        }
+
+        socios[cantidadSocios] = socio;
+        cantidadSocios++;
+
+        System.out.println("Socio registrado correctamente.");
+        socio.mostrarResumen();
     }
 
     // Registrar dos socios
@@ -36,6 +41,11 @@ public class GestorGym {
     }
     // Registrar varios socios mediante un arreglo
     public void registrar(Membresia[] nuevosSocios) {
+
+        if (nuevosSocios == null) {
+        System.out.println("Error: el arreglo de socios no puede ser null.");
+        return;
+        }
         for (Membresia socio : nuevosSocios) {
             registrar(socio);
         }
@@ -49,7 +59,6 @@ public class GestorGym {
             System.out.println("No hay socios registrados.");
             return;
         }
-
         System.out.println(" SOCIOS REGISTRADOS ");
 
         for (int i = 0; i < cantidadSocios; i++) {
